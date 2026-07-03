@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎂 陈靖圆 · 20岁生日快乐</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- 登录页 -->
+  <div id="login-screen" class="screen active">
+    <div class="login-bg"></div>
+    <div class="login-card">
+      <div class="login-cake">🎂</div>
+      <h1>陈靖圆 · 20岁</h1>
+      <p class="login-subtitle">有一份专属惊喜，等你解锁</p>
+      <form id="login-form">
+        <div class="input-group">
+          <label for="username">账号</label>
+          <input type="text" id="username" placeholder="输入你的账号" autocomplete="off">
+        </div>
+        <div class="input-group">
+          <label for="password">密码</label>
+          <input type="password" id="password" placeholder="输入密码">
+        </div>
+        <p id="login-error" class="error-msg"></p>
+        <button type="submit" class="btn-primary">进入惊喜 →</button>
+      </form>
+      <p class="login-hint">💡 提示：密码是三个数字</p>
+    </div>
+  </div>
+
+  <!-- 主页面 -->
+  <div id="main-screen" class="screen">
+    <nav class="navbar">
+      <span class="nav-logo">🌸 靖圆专属</span>
+      <div class="nav-links">
+        <button class="nav-btn active" data-page="home">首页</button>
+        <button class="nav-btn" data-page="photos">回忆</button>
+        <button class="nav-btn" data-page="quiz">挑战</button>
+        <button class="nav-btn" data-page="rewards">礼物</button>
+        <button class="nav-btn" data-page="eggs">彩蛋</button>
+        <button class="nav-btn" data-page="letter">信</button>
+      </div>
+    </nav>
+
+    <div class="pages">
+      <!-- 首页 -->
+      <div id="page-home" class="page active">
+        <div class="hero-content">
+          <p class="hero-tag">2026 · 07 · 03</p>
+          <h1>Happy 20th Birthday</h1>
+          <h2>陈靖圆</h2>
+          <p class="hero-desc">二十岁的你，比星星还亮 ✨<br>这份网页，是李美慧送给你的小小宇宙</p>
+          <div class="hero-stats">
+            <div class="stat"><span class="stat-num">20</span><span class="stat-label">岁啦</span></div>
+            <div class="stat"><span class="stat-num">74</span><span class="stat-label">张回忆</span></div>
+            <div class="stat"><span class="stat-num">100%</span><span class="stat-label">专属</span></div>
+          </div>
+          <button class="btn-primary" data-goto="photos">开始探索 →</button>
+        </div>
+        <div class="floating-hearts"></div>
+      </div>
+
+      <!-- 回忆全屏 -->
+      <div id="page-photos" class="page">
+        <div class="photos-fullscreen">
+          <div class="stars-bg" id="stars-bg"></div>
+          <div class="photos-header">
+            <h2>📸 我们的回忆</h2>
+            <div class="photos-header-right">
+              <button class="music-btn" id="music-toggle" title="背景音乐">🎵 起风了</button>
+              <span id="photo-counter">1 / 74</span>
+            </div>
+          </div>
+          <audio id="photos-bgm" loop preload="auto">
+            <source src="qifengle.mp3" type="audio/mpeg">
+          </audio>
+          <div class="photos-stage" id="photos-stage"></div>
+          <p class="photos-caption" id="carousel-caption"></p>
+          <div class="photos-controls">
+            <button class="carousel-btn" id="carousel-prev">‹ 上一张</button>
+            <button class="carousel-btn" id="carousel-pause">⏸ 暂停</button>
+            <button class="carousel-btn" id="carousel-next">下一张 ›</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 答题 -->
+      <div id="page-quiz" class="page">
+        <div class="page-inner">
+          <h2 class="page-title">🧠 经济学 & 管理学小挑战</h2>
+          <p class="page-subtitle">共 10 道题，答对越多解锁的礼物越大</p>
+          <div class="quiz-container" id="quiz-container">
+            <div class="quiz-progress">
+              <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+              <span id="quiz-counter">1 / 10</span>
+            </div>
+            <div class="quiz-card" id="quiz-card">
+              <span class="quiz-category" id="quiz-category">经济学</span>
+              <h3 id="quiz-question">题目加载中...</h3>
+              <div class="quiz-options" id="quiz-options"></div>
+            </div>
+            <div class="quiz-result hidden" id="quiz-result">
+              <div class="result-score" id="result-score"></div>
+              <p id="result-message"></p>
+              <button class="btn-primary" id="retry-quiz">再挑战一次</button>
+              <button class="btn-secondary" data-goto="rewards">去看礼物 →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 礼物 -->
+      <div id="page-rewards" class="page">
+        <div class="page-inner">
+          <h2 class="page-title">🎁 礼物解锁区</h2>
+          <p class="page-subtitle">完成挑战，逐一揭晓你的奖励</p>
+          <div class="rewards-grid" id="rewards-grid"></div>
+        </div>
+      </div>
+
+      <!-- 砸金蛋 -->
+      <div id="page-eggs" class="page">
+        <div class="page-inner">
+          <h2 class="page-title">🥚 砸金蛋彩蛋</h2>
+          <p class="page-subtitle">9 颗金蛋，砸开有惊喜 — 点击金蛋试试！</p>
+          <div class="eggs-grid" id="eggs-grid"></div>
+          <p class="eggs-hint" id="eggs-hint">已砸开 0 / 9 颗</p>
+        </div>
+      </div>
+
+      <!-- 信 -->
+      <div id="page-letter" class="page">
+        <div class="letter-scene">
+          <div class="letter-decor" id="letter-decor"></div>
+          <div class="letter-scene-icons">
+            <span class="scene-icon scene-cake">🎂</span>
+            <span class="scene-icon scene-egg">🥚</span>
+            <span class="scene-icon scene-egg2">🍰</span>
+            <span class="scene-icon scene-party">🎉</span>
+          </div>
+          <div class="page-inner letter-inner">
+            <h2 class="page-title letter-page-title">💌 给靖圆的信</h2>
+            <div class="letter-envelope">
+              <div class="letter-paper">
+                <p class="letter-to"><span class="hl-xl hl-gradient">To 圆儿，</span></p>
+                <p>
+                  <span class="hl-big hl-pink">生日快乐</span><span class="hl-gold">吖</span>，恭喜你又解锁了
+                  <span class="hl-lg hl-purple">新的一步</span>，愿你
+                  <span class="hl-coral">平安快乐</span>，在人生路上始终有
+                  <span class="hl-rose">无限的爱意</span>相随。
+                </p>
+                <p>
+                  我心中的<span class="hl-name">陈靖圆</span>是个经常会给身边的人带来快乐的人，
+                  <span class="hl-sun">阳光明媚</span>，其实在于你认知的时间里我经常在你那里收获温暖，但有时候我在当时没有表现出来什么，哈哈哈可能是和你太熟了吧，感觉有些真正走心的话在当时有点说不出来（没有说叫你<span class="hl-baby">小宝宝</span>不走心的意思啊嘿嘿）。
+                  而且<span class="hl-baby">小宝宝</span>你真的是一个很会创造<span class="hl-gold hl-lg">惊喜</span>的人哎，从我们最开始认识时我们做的很多
+                  <span class="hl-fire">「很燃」</span>的事、我17岁生日当天凌晨回来时听到你们的<span class="hl-big hl-pink">生日快乐</span>祝福（哈哈后来还看到了你拍的视频），还有当时的<span class="hl-banner">横幅</span>哈哈哈真的很意外很惊喜哇，还有之后我们之间的很多经历……
+                  谢谢<span class="hl-baby">小宝宝</span>为我做的很多事情，你真的给我带来了很多<span class="hl-joy">快乐</span>。
+                </p>
+                <p>
+                  很开心认识了<span class="hl-age">十八岁 · 十九岁</span>的陈靖圆，认识了那个
+                  <span class="hl-sun">开朗明媚</span>的你，希望我们还可以一起经历
+                  <span class="hl-lg hl-blue">好多好多年</span>。
+                  祝<span class="hl-name">陈靖圆</span><span class="hl-big hl-pink">生日快乐</span>，希望<span class="hl-baby">小宝宝</span>一如既往
+                  <span class="hl-bold hl-coral">坚强勇敢</span>，站在
+                  <span class="hl-light">迎着光的方向</span>，活成自己想要的模样，世界辽阔，希望你永远对自己抱有
+                  <span class="hl-fire">无限热情</span>，祝福你永远
+                  <span class="hl-hot">热泪</span>、<span class="hl-free">自由</span>。
+                </p>
+                <p class="letter-sign">—— <strong class="hl-sign">李美慧</strong> 💕</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 金蛋礼物弹窗 -->
+  <div class="modal hidden" id="gift-modal">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close">×</button>
+      <div class="modal-icon" id="modal-icon">🎁</div>
+      <h3 id="modal-title">礼物</h3>
+      <p id="modal-desc"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
